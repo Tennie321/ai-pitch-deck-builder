@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Agency Pitch Deck Builder — $14 | Close More Deals</title>
+<meta name="description" content="Generate complete, scenario-based pitch decks for AI automation agencies. 5 scenarios, 40 slide blueprints, AI prompts included.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #0a0a0f;
+    color: #e0e0e0;
+    overflow-x: hidden;
+  }
+
+  /* Animated gradient background */
+  .gradient-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: -1;
+    background: linear-gradient(135deg, #0a0a0f 0%, #0f0f1a 25%, #0a0a0f 50%, #0f0f1a 75%, #0a0a0f 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+  }
+
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Floating orbs */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: -1;
+  }
+  .orb-1 {
+    width: 600px; height: 600px;
+    background: #00d4aa;
+    top: -200px; right: -200px;
+    animation: float 20s ease-in-out infinite;
+  }
+  .orb-2 {
+    width: 500px; height: 500px;
+    background: #7c3aed;
+    bottom: -200px; left: -100px;
+    animation: float 25s ease-in-out infinite reverse;
+  }
+  .orb-3 {
+    width: 400px; height: 400px;
+    background: #f59e0b;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: float 18s ease-in-out infinite 3s;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(30px, -30px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.9); }
+  }
+
+  /* Container */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* Navigation */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .logo {
+    font-size: 1.3rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #00d4aa, #7c3aed);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .nav-links a {
+    color: #a0a0b0;
+    text-decoration: none;
+    margin-left: 2rem;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: #00d4aa; }
+  .nav-cta {
+    background: linear-gradient(135deg, #00d4aa, #7c3aed);
+    color: #fff !important;
+    padding: 0.5rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    -webkit-text-fill-color: #fff !important;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 6rem 0 4rem;
+    text-align: center;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(0, 212, 170, 0.1);
+    border: 1px solid rgba(0, 212, 170, 0.2);
+    color: #00d4aa;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .hero h1 {
+    font-size: 3.5rem;
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(135deg, #00d4aa 0%, #7c3aed 50%, #f59e0b 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    font-size: 1.2rem;
+    color: #a0a0b0;
+    max-width: 700px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+  }
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: linear-gradient(135deg, #00d4aa, #7c3aed);
+    color: #fff;
+    text-decoration: none;
+    padding: 1rem 2.5rem;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 4px 30px rgba(0, 212, 170, 0.3);
+  }
+  .hero-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 40px rgba(0, 212, 170, 0.4);
+  }
+  .hero-secondary {
+    display: inline-block;
+    margin-left: 1rem;
+    color: #a0a0b0;
+    text-decoration: none;
+    padding: 1rem 2rem;
+    border: 1px solid #2a2a3a;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: border-color 0.3s, color 0.3s;
+  }
+  .hero-secondary:hover { border-color: #7c3aed; color: #7c3aed; }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    margin-top: 4rem;
+  }
+  .hero-stat h3 {
+    font-size: 2rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #00d4aa, #7c3aed);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero-stat p {
+    font-size: 0.9rem;
+    color: #888;
+    margin-top: 0.25rem;
+  }
+
+  /* Terminal Demo */
+  .terminal-section {
+    padding: 4rem 0;
+  }
+  .terminal {
+    background: #0d0d14;
+    border: 1px solid #2a2a3a;
+    border-radius: 12px;
+    overflow: hidden;
+    max-width: 800px;
+    margin: 0 auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+  .terminal-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    background: #13131a;
+    border-bottom: 1px solid #2a2a3a;
+  }
+  .terminal-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+  }
+  .terminal-dot.red { background: #ff5f56; }
+  .terminal-dot.yellow { background: #ffbd2e; }
+  .terminal-dot.green { background: #27c93f; }
+  .terminal-title {
+    margin-left: 1rem;
+    font-size: 0.85rem;
+    color: #666;
+  }
+  .terminal-body {
+    padding: 1.5rem;
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: #b0b0c0;
+  }
+  .terminal-body .prompt { color: #00d4aa; }
+  .terminal-body .output { color: #a0a0b0; }
+  .terminal-body .highlight { color: #7c3aed; font-weight: bold; }
+  .terminal-body .success { color: #27c93f; }
+  .cursor { animation: blink 1s infinite; }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+  /* Features */
+  .features {
+    padding: 5rem 0;
+  }
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+  .section-header h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #00d4aa, #7c3aed);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .section-header p {
+    color: #a0a0b0;
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+  }
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .feature-card {
+    background: rgba(19, 19, 26, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid #2a2a3a;
+    border-radius: 16px;
+    padding: 2rem;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .feature-card:hover {
+    border-color: #00d4aa;
+    transform: translateY(-3px);
+  }
+  .feature-icon {
+    width: 48px; height: 48px;
+    background: linear-gradient(135deg, rgba(0,212,170,0.1), rgba(124,58,237,0.1));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+  }
+  .feature-card h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+  }
+  .feature-card p {
+    color: #a0a0b0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  /* Scenarios */
+  .scenarios {
+    padding: 5rem 0;
+  }
+  .scenario-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  .scenario-card {
+    background: rgba(19, 19, 26, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid #2a2a3a;
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: border-color 0.3s;
+  }
+  .scenario-card:hover { border-color: #7c3aed; }
+  .scenario-card .emoji { font-size: 2rem; margin-bottom: 0.5rem; }
+  .scenario-card h4 { font-size: 1rem; font-weight: 700; margin-bottom: 0.25rem; }
+  .scenario-card p { color: #888; font-size: 0.8rem; }
+
+  /* Pricing */
+  .pricing {
+    padding: 5rem 0;
+  }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .pricing-card {
+    background: rgba(19, 19, 26, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid #2a2a3a;
+    border-radius: 20px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    position: relative;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .pricing-card.featured {
+    border-color: #7c3aed;
+    transform: scale(1.05);
+    box-shadow: 0 0 40px rgba(124, 58, 237, 0.15);
+  }
+  .pricing-card.featured:hover { transform: scale(1.07); }
+  .pricing-badge {
+    position: absolute;
+    top: -12px; left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, #00d4aa, #7c3aed);
+    color: #fff;
+    padding: 0.3rem 1.5rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .pricing-card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .pricing-card .price {
+    font-size: 3rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #00d4aa, #7c3aed);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0.5rem 0;
+  }
+  .pricing-card .price-sub { color: #888; font-size: 0.9rem; }
+  .pricing-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0;
+    text-align: left;
+  }
+  .pricing-card ul li {
+    padding: 0.5rem 0;
+    font-size: 0.9rem;
+    color: #b0b0c0;
+  }
+  .pricing-card ul li::before {
+    content: '✓ ';
+    color: #00d4aa;
+    font-weight: bold;
+  }
+  .pricing-cta {
+    display: block;
+    background: linear-gradient(135deg, #00d4aa, #7c3aed);
+    color: #fff;
+    text-decoration: none;
+    padding: 0.8rem;
+    border-radius: 10px;
+    font-weight: 700;
+    margin-top: 1rem;
+    transition: opacity 0.3s;
+  }
+  .pricing-cta:hover { opacity: 0.9; }
+  .pricing-cta.outline {
+    background: transparent;
+    border: 1px solid #2a2a3a;
+    color: #e0e0e0;
+  }
+  .pricing-cta.outline:hover { border-color: #00d4aa; }
+
+  /* FAQ */
+  .faq {
+    padding: 5rem 0;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .faq-item {
+    border-bottom: 1px solid #2a2a3a;
+    padding: 1.25rem 0;
+  }
+  .faq-question {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1.05rem;
+  }
+  .faq-question::after {
+    content: '+';
+    font-size: 1.5rem;
+    color: #7c3aed;
+    transition: transform 0.3s;
+  }
+  .faq-item.active .faq-question::after { content: '−'; }
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s, padding 0.3s;
+    color: #a0a0b0;
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+  .faq-item.active .faq-answer {
+    max-height: 300px;
+    padding-top: 1rem;
+  }
+
+  /* Email Capture */
+  .email-section {
+    padding: 5rem 0;
+    text-align: center;
+  }
+  .email-box {
+    max-width: 500px;
+    margin: 2rem auto 0;
+    display: flex;
+    gap: 0.5rem;
+  }
+  .email-box input {
+    flex: 1;
+    padding: 1rem 1.25rem;
+    background: #13131a;
+    border: 1px solid #2a2a3a;
+    border-radius: 10px;
+    color: #e0e0e0;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  .email-box input:focus { border-color: #7c3aed; }
+  .email-box button {
+    background: linear-gradient(135deg, #00d4aa, #7c3aed);
+    color: #fff;
+    border: none;
+    padding: 1rem 1.5rem;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: opacity 0.3s;
+  }
+  .email-box button:hover { opacity: 0.9; }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 3rem 0;
+    color: #555;
+    font-size: 0.85rem;
+    border-top: 1px solid #2a2a3a;
+    margin-top: 3rem;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 2.5rem; }
+    .hero-stats { flex-direction: column; gap: 1.5rem; }
+    .pricing-card.featured { transform: none; }
+    .nav-links a { display: none; }
+    .nav-links .nav-cta { display: inline; }
+    .email-box { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<div class="gradient-bg"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<nav>
+  <div class="logo">PitchDeck<span style="color:#00d4aa;">Builder</span></div>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#scenarios">Scenarios</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+    <a href="#email" class="nav-cta">Get Early Access</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">🔥 New — Built for AI Automation Agencies</div>
+    <h1>Stop Writing Pitch Decks.<br>Start Closing Deals.</h1>
+    <p>Generate complete, professional pitch decks in seconds — not hours. 5 scenarios, 40 slide blueprints, AI prompts for every slide. Just pick your scenario, fill in the target, and export to Markdown, HTML, or JSON.</p>
+    <div>
+      <a href="#pricing" class="hero-cta">⚡ Get the Pitch Deck Builder <span style="font-size:1.2rem;">→</span></a>
+      <a href="#terminal" class="hero-secondary">▶ See it in action</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <h3>5</h3>
+        <p>Pitch Scenarios</p>
+      </div>
+      <div class="hero-stat">
+        <h3>40</h3>
+        <p>Slide Blueprints</p>
+      </div>
+      <div class="hero-stat">
+        <h3>3</h3>
+        <p>Export Formats</p>
+      </div>
+      <div class="hero-stat">
+        <h3>$14</h3>
+        <p>One-Time Price</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="terminal-section" id="terminal">
+  <div class="container">
+    <div class="terminal">
+      <div class="terminal-header">
+        <span class="terminal-dot red"></span>
+        <span class="terminal-dot yellow"></span>
+        <span class="terminal-dot green"></span>
+        <span class="terminal-title">pitch_deck_builder.py — cold "Acme Corp"</span>
+      </div>
+      <div class="terminal-body">
+        <div><span class="prompt">$</span> python3 pitch_deck_builder.py cold "Acme Corp"</div>
+        <div class="output">============================================================</div>
+        <div class="output">  <span class="highlight">AI AGENCY PITCH DECK BUILDER v1.0.0</span></div>
+        <div class="output">============================================================</div>
+        <div class="output">  Title:    Cold Pitch to Prospect: Acme Corp</div>
+        <div class="output">  Scenario: Cold Pitch to Prospect</div>
+        <div class="output">  Slides:   <span class="highlight">8</span></div>
+        <div class="output">============================================================</div>
+        <div class="output"><span class="success">  ✓</span> pitch_decks/2026-07-11_cold_acme-corp.md</div>
+        <div class="output"><span class="success">  ✓</span> pitch_decks/2026-07-11_cold_acme-corp.html</div>
+        <div class="output"><span class="success">  ✓</span> pitch_decks/2026-07-11_cold_acme-corp.json</div>
+        <div class="output">Pitch deck exported to 3 file(s) in pitch_decks/<span class="cursor">▌</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="container">
+    <div class="section-header">
+      <h2>Everything You Need to Pitch</h2>
+      <p>Stop starting from scratch. Every pitch deck comes with proven slide structures, objection handlers, and AI prompts.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📋</div>
+        <h3>5 Pitch Scenarios</h3>
+        <p>Cold pitch, warm referral, discovery follow-up, competitive bid, and strategic partnership — each with 8 tailored slides.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🤖</div>
+        <h3>AI Prompts for Every Slide</h3>
+        <p>Copy-paste ready ChatGPT/Claude prompts for each of the 40 slides. Generate compelling copy in seconds.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>ROI Projections Built In</h3>
+        <p>Every scenario includes industry-benchmarked metrics to emphasize and dollar figures to help you quantify the opportunity.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <h3>Objection Handlers</h3>
+        <p>3 pre-written objections per scenario with proven rebuttals. Never get caught off guard in a pitch meeting.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📤</div>
+        <h3>3 Export Formats</h3>
+        <p>Export to Markdown (for Notion/Google Docs), HTML (for sharing as a web page), or JSON (for integrations).</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Zero Dependencies</h3>
+        <p>Pure Python 3. No pip install, no npm, no setup. Download and run — works on any machine with Python.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scenarios" id="scenarios">
+  <div class="container">
+    <div class="section-header">
+      <h2>5 Scenarios. 40 Slides.</h2>
+      <p>Every pitch situation your agency will face — pre-structured and ready to customize.</p>
+    </div>
+    <div class="scenario-grid">
+      <div class="scenario-card">
+        <div class="emoji">🥶</div>
+        <h4>Cold Pitch</h4>
+        <p>First contact with a cold lead — establish credibility fast</p>
+      </div>
+      <div class="scenario-card">
+        <div class="emoji">🤝</div>
+        <h4>Warm Referral</h4>
+        <p>Referral-introduced prospects — lean into trust</p>
+      </div>
+      <div class="scenario-card">
+        <div class="emoji">🔍</div>
+        <h4>Discovery Follow-Up</h4>
+        <p>Post-call deeper pitch — tailored to their pain points</p>
+      </div>
+      <div class="scenario-card">
+        <div class="emoji">🏆</div>
+        <h4>Competitive Bid</h4>
+        <p>Pitching against rivals — differentiate hard on outcomes</p>
+      </div>
+      <div class="scenario-card">
+        <div class="emoji">🤲</div>
+        <h4>Partnership</h4>
+        <p>White-label/reseller deals — show them the economics</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="container">
+    <div class="section-header">
+      <h2>Simple Pricing</h2>
+      <p>Choose the option that fits your agency's needs.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <h3>Standalone</h3>
+        <div class="price">$14</div>
+        <div class="price-sub">One-time — lifetime access</div>
+        <ul>
+          <li>All 5 pitch scenarios</li>
+          <li>40 slide blueprints</li>
+          <li>AI prompts per slide</li>
+          <li>Objection handlers</li>
+          <li>3 export formats (MD/HTML/JSON)</li>
+          <li>Interactive & batch modes</li>
+          <li>Zero dependencies</li>
+          <li>Single-user license</li>
+        </ul>
+        <a href="https://github.com/Tennie321/ai-pitch-deck-builder" class="pricing-cta outline">Download Free Demo</a>
+      </div>
+      <div class="pricing-card featured">
+        <div class="pricing-badge">Best Value</div>
+        <h3>AI Revenue Toolkit Bundle</h3>
+        <div class="price">$37</div>
+        <div class="price-sub">~54% off vs. buying separately</div>
+        <ul>
+          <li><strong>Everything in Standalone</strong></li>
+          <li>18+ AI agency tools & guides</li>
+          <li>Pitch Deck Builder ($14 value)</li>
+          <li>Cold Email Swipe File PRO ($19 value)</li>
+          <li>ROI Calculator ($15 value)</li>
+          <li>Proposal Builder ($17 value)</li>
+          <li>Financial Model ($14 value)</li>
+          <li>SOW Generator ($14 value)</li>
+        </ul>
+        <a href="https://tennie321.github.io/ai-revenue-toolkit/" class="pricing-cta">⚡ Get the Bundle — $37</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="section-header">
+      <h2>Frequently Asked Questions</h2>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">Do I need Python installed?</div>
+      <div class="faq-answer">Yes, the tool is a Python 3 script. Python 3 is pre-installed on macOS and Linux. On Windows, download it free from python.org. No additional packages are needed — zero dependencies.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">Can I customize the pitch decks?</div>
+      <div class="faq-answer">Absolutely. The generated markdown and HTML files are fully editable. You can also modify the Python script to add your own scenarios, slide types, metrics, or objection handlers.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">What export formats are supported?</div>
+      <div class="faq-answer">Markdown (.md), HTML (.html), and JSON (.json). Markdown works great in Notion, Google Docs, or any text editor. HTML renders as a clean, styled web page you can share directly.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">How is this different from a template?</div>
+      <div class="faq-answer">Templates are static. This is dynamic — you generate a full deck with built-in ROI projections, metrics, objection handlers, and AI prompts for every slide. It's an entire pitch workflow, not just a template file.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">Do you offer refunds?</div>
+      <div class="faq-answer">Yes — if the tool doesn't save you time within 30 days, we'll refund you. No questions asked. That's our guarantee.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">Can I use this for a team?</div>
+      <div class="faq-answer">The standalone license is for one user. For teams, check out the AI Revenue Toolkit bundle which includes an Agency License option for $97 covering up to 5 users.</div>
+    </div>
+  </div>
+</section>
+
+<section class="email-section" id="email">
+  <div class="container">
+    <h2 style="font-size:2rem;font-weight:800;background:linear-gradient(135deg,#00d4aa,#7c3aed);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:1rem;">Get Updates + Free Pitch Template</h2>
+    <p style="color:#a0a0b0;max-width:500px;margin:0 auto;">Drop your email and get a free sample pitch deck template plus early access to new scenarios as we release them.</p>
+    <form class="email-box" action="#" method="post">
+      <input type="email" placeholder="you@agency.com" required>
+      <button type="submit">→ Get Free Template</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>AI Agency Pitch Deck Builder v1.0.0 — Built by AI automation practitioners, for AI automation practitioners.</p>
+    <p style="margin-top:0.5rem;">Part of the <a href="https://tennie321.github.io/ai-revenue-toolkit/" style="color:#7c3aed;text-decoration:none;">AI Revenue Toolkit</a> — 18+ tools & guides for AI automation agencies</p>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.faq-question').forEach(q => {
+  q.addEventListener('click', () => {
+    q.parentElement.classList.toggle('active');
+  });
+});
+
+// Open first FAQ by default
+document.querySelector('.faq-item').classList.add('active');
+</script>
+
+</body>
+</html>
